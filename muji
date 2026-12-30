@@ -1,0 +1,232 @@
+
+--[[
+    DARK SYNTAX
+    Premium Blox Fruits Loading Interface
+    Loading duration: 10 minutes
+]]
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local old = playerGui:FindFirstChild("DarkSyntax")
+if old then old:Destroy() end
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DarkSyntax"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local main = Instance.new("Frame")
+main.Name = "Main"
+main.Size = UDim2.fromOffset(440, 255)
+main.Position = UDim2.new(0.5, -220, 0.5, -127)
+main.BackgroundColor3 = Color3.fromRGB(9, 15, 29)
+main.BorderSizePixel = 0
+main.Parent = gui
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 15)
+corner.Parent = main
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(25, 115, 255)
+stroke.Thickness = 1.5
+stroke.Transparency = 0.2
+stroke.Parent = main
+
+local function label(text, size, pos, color, font)
+    local obj = Instance.new("TextLabel")
+    obj.BackgroundTransparency = 1
+    obj.Size = size
+    obj.Position = pos
+    obj.Text = text
+    obj.TextColor3 = color
+    obj.Font = font or Enum.Font.Gotham
+    obj.TextSize = 14
+    obj.TextXAlignment = Enum.TextXAlignment.Left
+    obj.Parent = main
+    return obj
+end
+
+-- Top accent
+local accent = Instance.new("Frame")
+accent.Size = UDim2.new(1, 0, 0, 3)
+accent.BackgroundColor3 = Color3.fromRGB(0, 145, 255)
+accent.BorderSizePixel = 0
+accent.Parent = main
+
+local accentCorner = Instance.new("UICorner")
+accentCorner.CornerRadius = UDim.new(0, 15)
+accentCorner.Parent = accent
+
+-- Header
+local title = label(
+    "DARK SYNTAX",
+    UDim2.new(1, -50, 0, 35),
+    UDim2.fromOffset(25, 23),
+    Color3.fromRGB(235, 245, 255),
+    Enum.Font.GothamBold
+)
+title.TextSize = 24
+
+local subtitle = label(
+    "BLOX FRUITS  /  ADVANCED INTERFACE",
+    UDim2.new(1, -50, 0, 20),
+    UDim2.fromOffset(27, 59),
+    Color3.fromRGB(75, 155, 255)
+)
+subtitle.TextSize = 10
+
+-- Divider
+local divider = Instance.new("Frame")
+divider.Size = UDim2.new(1, -50, 0, 1)
+divider.Position = UDim2.fromOffset(25, 92)
+divider.BackgroundColor3 = Color3.fromRGB(35, 55, 85)
+divider.BorderSizePixel = 0
+divider.Parent = main
+
+-- Loading status
+local status = label(
+    "INITIALIZING SYSTEM...",
+    UDim2.new(0.7, 0, 0, 25),
+    UDim2.fromOffset(27, 112),
+    Color3.fromRGB(180, 205, 235)
+)
+status.TextSize = 12
+
+local percentage = label(
+    "1%",
+    UDim2.new(0.25, 0, 0, 25),
+    UDim2.new(0.75, -20, 0, 112),
+    Color3.fromRGB(0, 170, 255),
+    Enum.Font.GothamBold
+)
+percentage.TextSize = 17
+percentage.TextXAlignment = Enum.TextXAlignment.Right
+
+-- Progress background
+local barBG = Instance.new("Frame")
+barBG.Size = UDim2.new(1, -50, 0, 10)
+barBG.Position = UDim2.fromOffset(25, 151)
+barBG.BackgroundColor3 = Color3.fromRGB(23, 34, 52)
+barBG.BorderSizePixel = 0
+barBG.Parent = main
+
+local barCorner = Instance.new("UICorner")
+barCorner.CornerRadius = UDim.new(1, 0)
+barCorner.Parent = barBG
+
+-- Progress fill
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0.01, 0, 1, 0)
+bar.BackgroundColor3 = Color3.fromRGB(0, 140, 255)
+bar.BorderSizePixel = 0
+bar.Parent = barBG
+
+local fillCorner = Instance.new("UICorner")
+fillCorner.CornerRadius = UDim.new(1, 0)
+fillCorner.Parent = bar
+
+local gradient = Instance.new("UIGradient")
+gradient.Color = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3.fromRGB(0, 90, 255)),
+    ColorSequenceKeypoint.new(1, Color3.fromRGB(0, 220, 255))
+})
+gradient.Parent = bar
+
+-- Footer
+local footer = label(
+    "DARK SYNTAX  •  PREMIUM LOADER",
+    UDim2.new(0.7, 0, 0, 20),
+    UDim2.fromOffset(26, 190),
+    Color3.fromRGB(95, 120, 155)
+)
+footer.TextSize = 10
+
+local timeLabel = label(
+    "10:00 REMAINING",
+    UDim2.new(0.3, 0, 0, 20),
+    UDim2.new(0.7, -20, 0, 190),
+    Color3.fromRGB(100, 175, 255)
+)
+timeLabel.TextSize = 10
+timeLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+-- Floating animation
+TweenService:Create(
+    main,
+    TweenInfo.new(2, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true),
+    {Position = UDim2.new(0.5, -220, 0.5, -137)}
+):Play()
+
+-- Loading sequence
+local duration = 600
+
+local messages = {
+    {0, "INITIALIZING SYSTEM..."},
+    {10, "CONNECTING TO GAME..."},
+    {25, "LOADING INTERFACE..."},
+    {40, "PREPARING COMPONENTS..."},
+    {55, "SYNCHRONIZING DATA..."},
+    {70, "OPTIMIZING EXPERIENCE..."},
+    {85, "FINALIZING SYSTEM..."},
+    {100, "LOADING COMPLETE!"}
+}
+
+local startTime = os.clock()
+local lastMessage = ""
+
+while true do
+    local elapsed = os.clock() - startTime
+    local progress = math.clamp(elapsed / duration, 0, 1)
+    local percent = math.clamp(math.floor(progress * 100), 1, 100)
+
+    percentage.Text = percent .. "%"
+    
+    TweenService:Create(
+        bar,
+        TweenInfo.new(0.3, Enum.EasingStyle.Quad),
+        {Size = UDim2.new(progress, 0, 1, 0)}
+    ):Play()
+
+    local remaining = math.max(0, math.ceil(duration - elapsed))
+    timeLabel.Text = string.format(
+        "%02d:%02d REMAINING",
+        math.floor(remaining / 60),
+        remaining % 60
+    )
+
+    for _, message in ipairs(messages) do
+        if percent >= message[1] then
+            lastMessage = message[2]
+        end
+    end
+
+    status.Text = lastMessage
+
+    if progress >= 1 then
+        break
+    end
+
+    task.wait(0.5)
+end
+
+percentage.Text = "100%"
+status.Text = "LOADING COMPLETE!"
+timeLabel.Text = "READY"
+
+task.wait(2)
+
+TweenService:Create(
+    main,
+    TweenInfo.new(0.5),
+    {BackgroundTransparency = 1}
+):Play()
+
+task.wait(0.6)
+gui:Destroy()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/htampls/Scprit-huv/refs/heads/main/QuantumHub"))()
